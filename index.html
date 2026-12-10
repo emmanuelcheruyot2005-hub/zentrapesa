@@ -149,7 +149,7 @@ function userMatches(v, key){
   return false;
 }
 try{
-firebase.initializeApp({apiKey:"PASTE_YOUR_NEW_ZENTRAPESA_API_KEY_HERE",authDomain:"zentrapesa.firebaseapp.com",databaseURL:"https://zentrapesa-default-rtdb.firebaseio.com",projectId:"zentrapesa",storageBucket:"zentrapesa.firebasestorage.app",messagingSenderId:"PASTE_YOUR_SENDER_ID",appId:"PASTE_YOUR_APP_ID"});
+firebase.initializeApp({apiKey:"AIzaSyBlDEKke4Q_1wMDEbA2FrmW4OrfMVGRRVs",authDomain:"zentrapesa.firebaseapp.com",databaseURL:"https://zentrapesa-default-rtdb.firebaseio.com",projectId:"zentrapesa",storageBucket:"zentrapesa.firebasestorage.app",messagingSenderId:"339006947509",appId:"1:339006947509:web:a81ef360def7ecef23fefc",measurementId:"G-1WQEB8PRSW"});
 FB=firebase.database();
 FB.ref('settings').on('value',s=>{ if(s.val()) FB_SETTINGS=s.val(); });
 }catch(e){ console.log('FB off',e); }
