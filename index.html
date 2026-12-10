@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Maliwaves</title>
+<title>Zentrapesa</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
@@ -74,7 +74,7 @@ body.dark .profileDropdown{background:#1a1a1a;border-color:#333;color:white}
 </head>
 <body class="loggedOut">
 <header>
-  <div class="logo">Mali<span>waves</span></div>
+  <div class="logo">Zentra<span>pesa</span></div>
   <div id="headerWalletBtns" class="headerWallet hiddenBeforeLogin">
     <button class="hDeposit" onclick="openDeposit()">+ Deposit</button>
     <button class="hWithdraw" onclick="openWithdraw()">- Withdraw</button>
@@ -114,8 +114,8 @@ body.dark .profileDropdown{background:#1a1a1a;border-color:#333;color:white}
 <div id="lockedMsg" class="lockedMsg">🔒 Create a free account to unlock trading, Demo & Real balances.<br><button onclick="openSignup()" style="margin-top:8px;padding:10px 18px;background:#00b96e;color:white;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Create free account →</button></div>
 <div id="tradeCard" class="tradeCard hiddenBeforeLogin"><label style="font-size:12px;color:#333;">Stake Amount (KES)</label><div class="stakeRow"><input id="stakeAmount" type="number" value="100"><button onclick="setStake(500,this)">500</button><button onclick="setStake(1000,this)">1,000</button><button onclick="setStake(2500,this)">2,500</button></div><div class="durationRow"><div>🕒 DURATION &nbsp;<b id="durationCount">3</b>s</div><div>P&L KES &nbsp;<b id="pnlText">0.00</b></div></div><div class="buySell"><button class="buy" id="buyBtn" onclick="placeTrade('BUY')">BUY</button><button class="sell" id="sellBtn" onclick="placeTrade('SELL')">SELL</button></div><p id="tradeResult" style="font-weight:bold;text-align:center;margin:6px 0 0;font-size:13px;"></p></div>
 <div class="bottom" id="bottomSignup"><button class="bigBtn" onclick="openSignup()">Create free account →</button><p style="font-size:14px;">Already have an account? <a href="#" onclick="openLogin();return false;" style="color:#00b96e;font-weight:bold;">Sign in</a></p></div>
-<div id="signupModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:999;"><div style="background:white;color:black;padding:25px;border-radius:15px;width:90%;max-width:360px;"><h2 style="margin:0;">Create Account</h2><p style="font-size:13px;color:#666;">Join Maliwaves - Demo starts with KES 10,000</p><div style="display:flex;gap:10px;margin-bottom:15px;"><button onclick="useEmail()" id="emailBtn" style="flex:1;padding:9px;background:#111;color:white;border:none;border-radius:8px;">Email</button><button onclick="usePhone()" id="phoneBtn" style="flex:1;padding:9px;background:#eee;color:black;border:none;border-radius:8px;">Phone Number</button></div><input id="contactInput" placeholder="Enter your email" type="email"><input id="usernameInput" placeholder="Choose username e.g. kelvin254"><input id="passwordInput" oninput="checkPassword()" placeholder="Create strong password" type="password"><div style="height:6px;background:#eee;border-radius:5px;margin-top:10px;"><div id="strengthFill" style="height:100%;width:0%;background:red;border-radius:5px;"></div></div><p id="strengthText" style="font-size:12px;color:#666;">Use 8+ characters, capital, number & symbol</p><button onclick="createAccount()" style="width:100%;padding:12px;background:#00b96e;color:white;border:none;border-radius:10px;font-weight:bold;margin-top:5px;">Create Account</button><button onclick="closeSignup()" style="width:100%;padding:10px;background:none;border:none;color:#666;">Cancel</button></div></div>
-<div id="loginModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:999;"><div style="background:white;color:black;padding:25px;border-radius:15px;width:90%;max-width:360px;"><h2 style="margin:0;">Sign In</h2><p style="font-size:13px;color:#666;">Welcome back to Maliwaves</p><div style="display:flex;gap:10px;margin-bottom:15px;"><button onclick="useLoginEmail()" id="loginEmailBtn" style="flex:1;padding:9px;background:#111;color:white;border:none;border-radius:8px;">Email</button><button onclick="useLoginPhone()" id="loginPhoneBtn" style="flex:1;padding:9px;background:#eee;color:black;border:none;border-radius:8px;">Phone Number</button></div><input id="loginContact" placeholder="Enter your email" type="text"><input id="loginPassword" placeholder="Enter your password" type="password"><button onclick="doLogin()" style="width:100%;padding:12px;background:#00b96e;color:white;border:none;border-radius:10px;font-weight:bold;">Log In</button><button onclick="closeLogin()" style="width:100%;padding:10px;background:none;border:none;color:#666;">Cancel</button></div></div>
+<div id="signupModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:999;"><div style="background:white;color:black;padding:25px;border-radius:15px;width:90%;max-width:360px;"><h2 style="margin:0;">Create Account</h2><p style="font-size:13px;color:#666;">Join ZentraPesa - Demo starts with KES 10,000</p><div style="display:flex;gap:10px;margin-bottom:15px;"><button onclick="useEmail()" id="emailBtn" style="flex:1;padding:9px;background:#111;color:white;border:none;border-radius:8px;">Email</button><button onclick="usePhone()" id="phoneBtn" style="flex:1;padding:9px;background:#eee;color:black;border:none;border-radius:8px;">Phone Number</button></div><input id="contactInput" placeholder="Enter your email" type="email"><input id="usernameInput" placeholder="Choose username e.g. kelvin254"><input id="passwordInput" oninput="checkPassword()" placeholder="Create strong password" type="password"><div style="height:6px;background:#eee;border-radius:5px;margin-top:10px;"><div id="strengthFill" style="height:100%;width:0%;background:red;border-radius:5px;"></div></div><p id="strengthText" style="font-size:12px;color:#666;">Use 8+ characters, capital, number & symbol</p><button onclick="createAccount()" style="width:100%;padding:12px;background:#00b96e;color:white;border:none;border-radius:10px;font-weight:bold;margin-top:5px;">Create Account</button><button onclick="closeSignup()" style="width:100%;padding:10px;background:none;border:none;color:#666;">Cancel</button></div></div>
+<div id="loginModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:999;"><div style="background:white;color:black;padding:25px;border-radius:15px;width:90%;max-width:360px;"><h2 style="margin:0;">Sign In</h2><p style="font-size:13px;color:#666;">Welcome back to ZentraPesa</p><div style="display:flex;gap:10px;margin-bottom:15px;"><button onclick="useLoginEmail()" id="loginEmailBtn" style="flex:1;padding:9px;background:#111;color:white;border:none;border-radius:8px;">Email</button><button onclick="useLoginPhone()" id="loginPhoneBtn" style="flex:1;padding:9px;background:#eee;color:black;border:none;border-radius:8px;">Phone Number</button></div><input id="loginContact" placeholder="Enter your email" type="text"><input id="loginPassword" placeholder="Enter your password" type="password"><button onclick="doLogin()" style="width:100%;padding:12px;background:#00b96e;color:white;border:none;border-radius:10px;font-weight:bold;">Log In</button><button onclick="closeLogin()" style="width:100%;padding:10px;background:none;border:none;color:#666;">Cancel</button></div></div>
 <div id="depositModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:999;"><div style="background:white;padding:25px;border-radius:15px;width:90%;max-width:360px;color:black;"><h3>+ Deposit (KES) - Real Acc</h3><p>Real Balance: <b id="depBalance">KES 0.00</b></p><p style="background:#e6f9ee;padding:10px;border-radius:8px;font-size:13px;color:#065f46;">You will receive an M-Pesa STK Push on your phone. Enter your M-Pesa PIN to complete.</p><input id="depositAmount" type="number" placeholder="Enter amount in KES e.g. 500"><input id="depositPhone" placeholder="Phone number e.g. 0712 345 678"><div id="depositStatus" style="display:none;background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:8px;font-size:13px;margin-bottom:10px;text-align:center;font-weight:bold;color:#9a3412;"></div><button id="depositBtn" onclick="doDeposit()" style="width:100%;padding:12px;background:#00b96e;color:white;border:none;border-radius:10px;font-weight:bold;">Confirm Deposit</button><button onclick="closeDeposit()" style="width:100%;padding:10px;background:none;border:none;color:#666;">Cancel</button></div></div>
 <div id="withdrawModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:999;"><div style="background:white;padding:25px;border-radius:15px;width:90%;max-width:320px;color:black;"><h3>- Withdraw (KES) - Real Acc</h3><p>Real Balance: <b id="withBalance">KES 0.00</b></p><label style="font-size:13px;color:#333;">Select Payment Method</label><select id="withdrawMethod"><option value="">-- Select from --</option><option value="mpesa">M-Pesa</option><option value="airtel">Airtel Money</option><option value="bank">Bank Transfer</option></select><input id="withdrawAmount" type="number" placeholder="Enter amount in KES"><button onclick="doWithdraw()" style="width:100%;padding:12px;background:#f43f5e;color:white;border:none;border-radius:10px;font-weight:bold;">Confirm Withdraw</button><button onclick="closeWithdraw()" style="width:100%;padding:10px;background:none;border:none;color:#666;">Cancel</button></div></div>
 <script>
@@ -125,11 +125,11 @@ let demoTradeCount=0, demoWinCount=0;
 let tradeInProgress=false, tradeTimer=null;
 let entryPrice=null, entryDir='', entryActive=false, entryResult=null;
 let fbLoaded=false, fbFirstLoad=true, fbResolvedKeys=[];
-try{let su=localStorage.getItem('maliwaves_user');if(su){savedUser=JSON.parse(su);}let bal=localStorage.getItem('maliwaves_balances');if(bal){let b=JSON.parse(bal);demoBalance=b.demoBalance||10000;realBalance=b.realBalance||0;pnl=b.pnl||0;}let tr=localStorage.getItem('maliwaves_trades');if(tr){let t=JSON.parse(tr);tradeCount=t.tradeCount||0;winCount=t.winCount||0;}let dtr=localStorage.getItem('maliwaves_demo_trades');if(dtr){let dt=JSON.parse(dtr);demoTradeCount=dt.demoTradeCount||0;demoWinCount=dt.demoWinCount||0;}}catch(e){}
+try{let su=localStorage.getItem('zentrapesa_user');if(su){savedUser=JSON.parse(su);}let bal=localStorage.getItem('zentrapesa_balances');if(bal){let b=JSON.parse(bal);demoBalance=b.demoBalance||10000;realBalance=b.realBalance||0;pnl=b.pnl||0;}let tr=localStorage.getItem('zentrapesa_trades');if(tr){let t=JSON.parse(tr);tradeCount=t.tradeCount||0;winCount=t.winCount||0;}let dtr=localStorage.getItem('zentrapesa_demo_trades');if(dtr){let dt=JSON.parse(dtr);demoTradeCount=dt.demoTradeCount||0;demoWinCount=dt.demoWinCount||0;}}catch(e){}
 let FB=null, FB_SETTINGS={minDeposit:20,minWithdraw:100,minStake:50,winRate:15,multiplier:2.5,siteOn:true}, FB_USER_WIN=null;
 let fbSyncing=false, fbWatchStarted=false;
 let fbAllowPush=false;
-function showMaliwavesMsg(text){let old=document.getElementById('maliwavesToast');if(old)old.remove();let d=document.createElement('div');d.id='maliwavesToast';d.textContent=text;d.style.cssText="position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:14px 20px;border-radius:12px;z-index:99999;font-weight:700;font-size:14px;text-align:center;max-width:90%;box-shadow:0 10px 30px rgba(0,0,0,.3)";document.body.appendChild(d);setTimeout(()=>{if(d)d.remove();},3500);}
+function showZentraPesaMsg(text){let old=document.getElementById('zentrapesaToast');if(old)old.remove();let d=document.createElement('div');d.id='zentrapesaToast';d.textContent=text;d.style.cssText="position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:14px 20px;border-radius:12px;z-index:99999;font-weight:700;font-size:14px;text-align:center;max-width:90%;box-shadow:0 10px 30px rgba(0,0,0,.3)";document.body.appendChild(d);setTimeout(()=>{if(d)d.remove();},3500);}
 function fbKey(s){ return (s||'guest').replace(/[^a-zA-Z0-9]/g,'_'); }
 function normContact(s){ s=(s||'').trim().toLowerCase().replace(/\s+/g,''); if(/^0\d{9}$/.test(s)) return '254'+s.slice(1); if(/^\d{9}$/.test(s)) return '254'+s; return s; }
 function normLoose(s){ return normContact(s).replace(/[^a-z0-9]/g,''); }
@@ -149,7 +149,7 @@ function userMatches(v, key){
   return false;
 }
 try{
-firebase.initializeApp({apiKey:"AIzaSyCJy_RVo3SH7qVG-aWITGwmc3r2mV3Dwhg",authDomain:"maliwaves.firebaseapp.com",databaseURL:"https://maliwaves-default-rtdb.firebaseio.com",projectId:"maliwaves",storageBucket:"maliwaves.firebasestorage.app",messagingSenderId:"825789262065",appId:"1:825789262065:web:3f8d87354b4ae02218e150"});
+firebase.initializeApp({apiKey:"PASTE_YOUR_NEW_ZENTRAPESA_API_KEY_HERE",authDomain:"zentrapesa.firebaseapp.com",databaseURL:"https://zentrapesa-default-rtdb.firebaseio.com",projectId:"zentrapesa",storageBucket:"zentrapesa.firebasestorage.app",messagingSenderId:"PASTE_YOUR_SENDER_ID",appId:"PASTE_YOUR_APP_ID"});
 FB=firebase.database();
 FB.ref('settings').on('value',s=>{ if(s.val()) FB_SETTINGS=s.val(); });
 }catch(e){ console.log('FB off',e); }
@@ -227,10 +227,10 @@ function fbWatchUser(){
     });
   }catch(e){ fbLoaded=true; }
 }
-function saveTradesLocal(){ try{localStorage.setItem('maliwaves_trades',JSON.stringify({tradeCount:tradeCount,winCount:winCount}));}catch(e){} }
-function saveDemoTradesLocal(){ try{localStorage.setItem('maliwaves_demo_trades',JSON.stringify({demoTradeCount:demoTradeCount,demoWinCount:demoWinCount}));}catch(e){} }
-function saveBalancesLocalOnly(){ try{localStorage.setItem('maliwaves_balances',JSON.stringify({demoBalance:demoBalance,realBalance:realBalance,pnl:pnl}));}catch(e){} }
-function saveUser(){try{if(savedUser)localStorage.setItem('maliwaves_user',JSON.stringify(savedUser));}catch(e){}}
+function saveTradesLocal(){ try{localStorage.setItem('zentrapesa_trades',JSON.stringify({tradeCount:tradeCount,winCount:winCount}));}catch(e){} }
+function saveDemoTradesLocal(){ try{localStorage.setItem('zentrapesa_demo_trades',JSON.stringify({demoTradeCount:demoTradeCount,demoWinCount:demoWinCount}));}catch(e){} }
+function saveBalancesLocalOnly(){ try{localStorage.setItem('zentrapesa_balances',JSON.stringify({demoBalance:demoBalance,realBalance:realBalance,pnl:pnl}));}catch(e){} }
+function saveUser(){try{if(savedUser)localStorage.setItem('zentrapesa_user',JSON.stringify(savedUser));}catch(e){}}
 function saveBalances(){ saveBalancesLocalOnly(); if(!fbSyncing && fbLoaded) fbSyncBalanceToFirebase(); }
 function updateBalanceUIOnly(){ try{ document.getElementById('balanceText').innerText=fmt(getBalance()); document.getElementById('profileDemoBalance').innerText=fmt(demoBalance); document.getElementById('profileRealBalance').innerText=fmt(realBalance); document.getElementById('depBalance').innerText=fmt(realBalance); document.getElementById('withBalance').innerText=fmt(realBalance); document.getElementById('accLabel').innerText=currentAccount.toUpperCase(); document.getElementById('pnlText').innerText=pnl.toFixed(2); updateSwitchBtn(); }catch(e){} }
 function toggleMode(){isDark=!isDark;document.body.classList.toggle('dark',isDark);}
@@ -266,7 +266,7 @@ function doLogin(){
   let p=document.getElementById('loginPassword').value;
   if(!c||!p){alert('Enter email/phone and password');return;}
   if(savedUser && normContact(c)===normContact(savedUser.contact) && p===savedUser.password){
-    try{localStorage.setItem('maliwaves_session',savedUser.contact);}catch(e){}
+    try{localStorage.setItem('zentrapesa_session',savedUser.contact);}catch(e){}
     if(!FB){ currentAccount='real'; loginSuccess(savedUser); closeLogin(); return; }
     FB.ref('users').once('value').then(snap=>{
       let all=snap.val()||{}; let found=null, foundKey=null, bestReal=-Infinity;
@@ -306,7 +306,7 @@ function doLogin(){
     savedUser={contact:found.contact||c, username:found.username||'', password:p};
     saveUser();
     applyFoundBalance(found, foundKey);
-    try{localStorage.setItem('maliwaves_session',savedUser.contact);}catch(e){}
+    try{localStorage.setItem('zentrapesa_session',savedUser.contact);}catch(e){}
     currentAccount='real'; loginSuccess(savedUser); closeLogin();
   }).catch(()=>{ alert('Login failed - check connection'); });
 }
@@ -320,7 +320,7 @@ function loginSuccess(user){
   let su=document.getElementById('signupTopBtn'); if(su) su.style.display='none';
   updateUIForLogin(true);updateBalanceUIOnly();updateSwitchBtn(); fbWatchUser();
 }
-function logout(){currentUser="";fbWatchStarted=false;fbLoaded=false;fbFirstLoad=true;fbResolvedKeys=[];fbAllowPush=false;try{FB.ref('users').off('value');}catch(e){}try{localStorage.removeItem('maliwaves_session');}catch(e){}let si=document.getElementById('signInBtn'); si.innerText='Sign in'; si.style.display='inline-block'; si.style.background='white'; si.style.color='#111'; si.style.border='1px solid #ddd'; si.onclick=function(){openLogin();}; let su=document.getElementById('signupTopBtn'); if(su) su.style.display='inline-block'; document.getElementById('welcomeText').innerText='';document.getElementById('profileEmpty').style.display='block';document.getElementById('profileContent').style.display='none';var lob=document.getElementById('profileLoggedOutBtns');if(lob)lob.style.display='block';document.getElementById('profileDropdown').style.display='none';updateUIForLogin(false);}
+function logout(){currentUser="";fbWatchStarted=false;fbLoaded=false;fbFirstLoad=true;fbResolvedKeys=[];fbAllowPush=false;try{FB.ref('users').off('value');}catch(e){}try{localStorage.removeItem('zentrapesa_session');}catch(e){}let si=document.getElementById('signInBtn'); si.innerText='Sign in'; si.style.display='inline-block'; si.style.background='white'; si.style.color='#111'; si.style.border='1px solid #ddd'; si.onclick=function(){openLogin();}; let su=document.getElementById('signupTopBtn'); if(su) su.style.display='inline-block'; document.getElementById('welcomeText').innerText='';document.getElementById('profileEmpty').style.display='block';document.getElementById('profileContent').style.display='none';var lob=document.getElementById('profileLoggedOutBtns');if(lob)lob.style.display='block';document.getElementById('profileDropdown').style.display='none';updateUIForLogin(false);}
 function useEmail(){let i=document.getElementById('contactInput');i.type='email';i.placeholder='Enter your email';i.inputMode='email';let e=document.getElementById('emailBtn');let p=document.getElementById('phoneBtn');if(e){e.style.background='#111';e.style.color='white';}if(p){p.style.background='#eee';p.style.color='black';}}
 function usePhone(){let i=document.getElementById('contactInput');i.type='tel';i.placeholder='e.g. 0712 345 678';i.inputMode='tel';let e=document.getElementById('emailBtn');let p=document.getElementById('phoneBtn');if(p){p.style.background='#111';p.style.color='white';}if(e){e.style.background='#eee';e.style.color='black';}}
 function checkPassword(){let p=document.getElementById('passwordInput').value;let s=0;if(p.length>=8)s+=25;if(/[A-Z]/.test(p))s+=25;if(/[0-9]/.test(p))s+=25;if(/[^A-Za-z0-9]/.test(p))s+=25;let f=document.getElementById('strengthFill');f.style.width=s+'%';f.style.background=s<50?'red':s<75?'orange':'green';document.getElementById('strengthText').innerText=s<50?'Weak password':s<75?'Good - add symbol / capital':'Strong password ✓';}
@@ -332,7 +332,7 @@ function createAccount(){
   if(!u){alert('Please choose a username');return;}
   if(p.length<8){alert('Password must be 8+ characters');return;}
   savedUser={contact:c,username:u,password:p};saveUser();
-  try{localStorage.setItem('maliwaves_session',c);}catch(e){}
+  try{localStorage.setItem('zentrapesa_session',c);}catch(e){}
   currentAccount='real';demoBalance=10000;realBalance=0;saveBalancesLocalOnly();
   window.__justCreated=true;
   fbCreateUserNow();
@@ -396,7 +396,7 @@ async function doDeposit(){
 }
 function openWithdraw(){if(!currentUser){alert('Please create account first');openSignup();return;}switchAccount('real');document.getElementById('withdrawModal').style.display='flex';}
 function closeWithdraw(){document.getElementById('withdrawModal').style.display='none';}
-function doWithdraw(){let method=document.getElementById('withdrawMethod').value;if(!method){alert('Please select payment method');return;}let amt=parseFloat(document.getElementById('withdrawAmount').value);if(!amt||amt<=0){alert('Enter valid amount');return;}if(FB_SETTINGS.minWithdraw && amt < FB_SETTINGS.minWithdraw){alert('Min withdraw is KES '+FB_SETTINGS.minWithdraw);return;}if(amt>realBalance){alert('Not enough Real balance');return;}realBalance-=amt;fbAllowPush=true;updateBalance();fbPushWithdraw(amt);closeWithdraw();showMaliwavesMsg('Withdrawal successful! MPESA message will come in 3 seconds.');}
+function doWithdraw(){let method=document.getElementById('withdrawMethod').value;if(!method){alert('Please select payment method');return;}let amt=parseFloat(document.getElementById('withdrawAmount').value);if(!amt||amt<=0){alert('Enter valid amount');return;}if(FB_SETTINGS.minWithdraw && amt < FB_SETTINGS.minWithdraw){alert('Min withdraw is KES '+FB_SETTINGS.minWithdraw);return;}if(amt>realBalance){alert('Not enough Real balance');return;}realBalance-=amt;fbAllowPush=true;updateBalance();fbPushWithdraw(amt);closeWithdraw();showZentraPesaMsg('Withdrawal successful! MPESA message will come in 3 seconds.');}
 function setStake(v,btn){document.getElementById('stakeAmount').value=v;document.querySelectorAll('.stakeRow button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
 function showTradePopup(win,dir,amount,entry,exit){let pop=document.getElementById('tradePopup');if(win){pop.style.background='#00b96e';pop.innerHTML='✅ WIN!<div class="bigAmt">'+dir+'<br>+'+fmt(amount)+'</div><small>Entry: '+(entry!=null?entry.toFixed(4):'-')+' → Exit: '+(exit!=null?exit.toFixed(4):'-')+'<br>Duration: 3s | Stake: '+fmt(document.getElementById('stakeAmount').value?parseFloat(document.getElementById('stakeAmount').value):amount)+'</small>';}else{pop.style.background='#f43f5e';pop.innerHTML='❌ LOSS!<div class="bigAmt">'+dir+'<br>-'+fmt(amount)+'</div><small>Entry: '+(entry!=null?entry.toFixed(4):'-')+' → Exit: '+(exit!=null?exit.toFixed(4):'-')+'<br>Duration: 3s | Stake: '+fmt(amount)+'</small>';}pop.style.color='white';pop.style.display='block';clearTimeout(pop._t);pop._t=setTimeout(()=>{pop.style.display='none';entryActive=false;entryResult=null;},4000);}
 function showWaitingPopup(dir,stake,left,entry){let pop=document.getElementById('tradePopup');pop.style.background='#111';pop.style.color='white';pop.innerHTML='⏳ '+dir+' '+fmt(stake)+'<div class="bigAmt">'+left+'s</div><small>Entry: '+(entry!=null?entry.toFixed(4):'-')+'<br>Waiting for result...</small>';pop.style.display='block';}
@@ -421,7 +421,7 @@ function placeTrade(dir){
   if(!currentUser){alert('Create account first to trade');openSignup();return;}
   let stake=parseFloat(document.getElementById('stakeAmount').value);
   if(!stake||stake<=0){alert('Enter stake');return;}
-  if(FB_SETTINGS.minStake && stake < Number(FB_SETTINGS.minStake)){showMaliwavesMsg('Minimum stake is KES '+FB_SETTINGS.minStake);return;}
+  if(FB_SETTINGS.minStake && stake < Number(FB_SETTINGS.minStake)){showZentraPesaMsg('Minimum stake is KES '+FB_SETTINGS.minStake);return;}
   if(stake>getBalance()){alert('Not enough balance: '+fmt(getBalance()));return;}
   let isDemo = (currentAccount==='demo');
   let _wr, _mode, mult, win;
@@ -549,7 +549,7 @@ function drawChart(){
   let tp=document.getElementById('topPct');tp.innerText=pct;tp.style.background=bg;tp.style.color=col;
 }
 initWave();updateBalanceUIOnly();updateUIForLogin(false);updateSwitchBtn();drawChart();
-try{let sess=localStorage.getItem('maliwaves_session');if(sess && savedUser && sess===savedUser.contact){loginSuccess(savedUser);}}catch(e){}
+try{let sess=localStorage.getItem('zentrapesa_session');if(sess && savedUser && sess===savedUser.contact){loginSuccess(savedUser);}}catch(e){}
 setInterval(drawChart,160);
 </script>
 </body>
