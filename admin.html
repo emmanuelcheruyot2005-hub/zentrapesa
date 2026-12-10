@@ -1,13 +1,13 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - Maliwaves</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - ZentraPesa</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>body{font-family:Arial;background:#111;padding:15px;color:#fff}input,button,select{padding:10px;margin:5px;border-radius:8px;border:none}button{background:#22c55e;font-weight:bold}button:active{opacity:.8}.card{background:#1e293b;padding:12px;border-radius:10px;margin:8px 0}.small{font-size:12px;color:#94a3b8}.win{color:#4ade80}.lose{color:#f87171}.usersRow{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.usersRow::-webkit-scrollbar{height:8px}.usersRow::-webkit-scrollbar-thumb{background:#334155;border-radius:10px}.userCard{background:#0f172a;border:1px solid #334155;padding:10px;border-radius:10px;min-width:280px;max-width:300px;flex:0 0 280px;scroll-snap-align:start;font-size:13px;line-height:1.5}.userCard input{padding:7px;margin:3px 0}.userCard button{padding:7px 9px;margin:3px 2px;font-size:12px}.userCard select{padding:7px;margin:3px 0;font-size:12px}</style>
 </head><body>
-<h2>👑 Admin - Maliwaves</h2>
+<h2>👑 Admin - ZentraPesa</h2>
 <div id="loginBox" class="card">
 <h3>🔐 Admin Login</h3>
-<input id="adminEmail" type="email" placeholder="admin@maliwaves.com" style="width:90%">
+<input id="adminEmail" type="email" placeholder="admin@zentrapesa.com" style="width:90%">
 <input id="adminPass" type="password" placeholder="Admin Password" style="width:90%"><br>
 <button onclick="adminLogin()">Login as Admin</button>
 <p id="loginMsg" style="color:#fca5a5;font-size:13px;"></p>
@@ -29,16 +29,16 @@ Multiplier (1-5) <input id="multiplier" type="number" value="1" min="1" max="5" 
 <div class="card"><h3>🏧 Withdraws</h3><div id="withs"></div></div>
 </div>
 <script>
-const ADMIN_UID = "2pMUcZaQ53c8kthODHNL5edqRjF3";
+const ADMIN_UID = "PASTE_YOUR_NEW_ZENTRAPESA_ADMIN_UID_HERE";
 const firebaseConfig = {
-  apiKey: "AIzaSyCJy_RVo3SH7qVG-aWITGwmc3r2mV3Dwhg",
-  authDomain: "maliwaves.firebaseapp.com",
-  databaseURL: "https://maliwaves-default-rtdb.firebaseio.com",
-  projectId: "maliwaves",
-  storageBucket: "maliwaves.firebasestorage.app",
-  messagingSenderId: "825789262065",
-  appId: "1:825789262065:web:3f8d87354b4ae02218e150",
-  measurementId: "G-RED583VY3E"
+  apiKey: "PASTE_YOUR_NEW_ZENTRAPESA_API_KEY_HERE",
+  authDomain: "zentrapesa.firebaseapp.com",
+  databaseURL: "https://zentrapesa-default-rtdb.firebaseio.com",
+  projectId: "zentrapesa",
+  storageBucket: "zentrapesa.firebasestorage.app",
+  messagingSenderId: "PASTE_YOUR_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID",
+  measurementId: "PASTE_YOUR_MEASUREMENT_ID"
 };
 firebase.initializeApp(firebaseConfig); const db=firebase.database(); const auth=firebase.auth();
 let isAdmin = false;
