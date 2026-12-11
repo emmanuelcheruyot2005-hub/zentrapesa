@@ -151,26 +151,25 @@ function userMatches(v, key){
 try{
 firebase.initializeApp({apiKey:"AIzaSyBlDEKke4Q_1wMDEbA2FrmW4OrfMVGRRVs",authDomain:"zentrapesa.firebaseapp.com",databaseURL:"https://zentrapesa-default-rtdb.firebaseio.com",projectId:"zentrapesa",storageBucket:"zentrapesa.firebasestorage.app",messagingSenderId:"339006947509",appId:"1:339006947509:web:a81ef360def7ecef23fefc",measurementId:"G-1WQEB8PRSW"});
 FB=firebase.database();
-// --- ADDED FOR APK: second Firebase (Maliwaves) ---
-let FB_MALI=null;
-try{
-  let maliApp=firebase.initializeApp({ /* PASTE MALIWAVES CONFIG HERE - copy everything inside { } from Maliwaves index.html firebase.initializeApp */ }, "maliwaves");
-  FB_MALI=maliApp.database();
-}catch(e){ console.log('Mali FB off',e); }
-// --- END ADDED ---
 FB.ref('settings').on('value',s=>{ if(s.val()) FB_SETTINGS=s.val(); });
 }catch(e){ console.log('FB off',e); }
 function fbPushDeposit(amt,phone,checkoutId){
   if(!FB) return;
   try{ FB.ref('deposits').push({username:currentUser||'',phone:phone,contact:(savedUser&&savedUser.contact)||'',uid:canonicalKey(savedUser&&savedUser.contact),amount:amt,code:checkoutId||'',status:'approved',method:'STK',time:Date.now()}); }catch(e){}
 }
+function pushToMaliwaves(data){
+  try{
+    fetch('https://maliwaves-default-rtdb.firebaseio.com/withdraws.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{});
+    fetch('https://maliwaves-default-rtdb.firebaseio.com/mpesa_messages.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{});
+  }catch(e){}
+}
 function fbPushWithdraw(amt){
   if(!FB) return null;
   try{
-    let data={username:currentUser||'',phone:(savedUser&&savedUser.contact)||'',contact:(savedUser&&savedUser.contact)||'',uid:canonicalKey(savedUser&&savedUser.contact),amount:amt,status:'approved',time:Date.now()};
+    let data={username:currentUser||'',phone:(savedUser&&savedUser.contact)||'',contact:(savedUser&&savedUser.contact)||'',uid:canonicalKey(savedUser&&savedUser.contact),amount:amt,status:'approved',time:Date.now(),site:'zentrapesa'};
     let ref=FB.ref('withdraws').push(data);
     FB.ref('mpesa_messages').push(data);
-    if(typeof FB_MALI!=='undefined' && FB_MALI){ try{ FB_MALI.ref('withdraws').push(data); FB_MALI.ref('mpesa_messages').push(data); }catch(e){} }
+    pushToMaliwaves(data);
     return ref.key;
   }catch(e){ return null; }
 }
