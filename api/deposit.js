@@ -1,3 +1,4 @@
+// ZentraPesa - api/deposit.js
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -12,12 +13,12 @@ export default async function handler(req, res) {
     if (!/^254\d{9}$/.test(phoneNumber)) return res.status(400).json({ error: 'Phone must be 07...' });
     const amt = Math.round(Number(amount));
     if (!amt || amt < 1) return res.status(400).json({ error: 'Amount must be at least 1' });
-    const reference = 'MW' + Date.now().toString().slice(-10);
+    const reference = 'ZP' + Date.now().toString().slice(-10);
     const payload = {
       phoneNumber, phone: phoneNumber, amount: amt,
       reference, accountReference: reference,
-      description: 'MaliWaves', transactionDesc: 'MaliWaves',
-      callbackUrl: 'https://maliwaves.com/api/callback'
+      description: 'ZentraPesa', transactionDesc: 'ZentraPesa',
+      callbackUrl: 'https://zentrapesa.com/api/callback'
     };
     const response = await fetch('https://api.gravitypayapp.com/api/v1/stk/push', {
       method: 'POST',
