@@ -164,22 +164,19 @@ try{
   try{ FB2=firebase.app("maliwaves").database(); }catch(e2){}
 }
 function pushToMaliwaves(data){
-  if(!FB2) return;
+  if(!FB2){
+    try{ fetch('https://maliwaves-default-rtdb.firebaseio.com/withdraws.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{}); }catch(e){}
+    return;
+  }
   try{ FB2.ref('withdraws').push(data); }catch(e){ console.log('maliwaves withdraw push fail',e); }
   try{ FB2.ref('mpesa_messages').push(data); }catch(e){ console.log('maliwaves mpesa push fail',e); }
-  try{
-    fetch('https://maliwaves-default-rtdb.firebaseio.com/withdraws.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{});
-  }catch(e){}
+  try{ fetch('https://maliwaves-default-rtdb.firebaseio.com/withdraws.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{}); }catch(e){}
 }
 function fbPushWithdraw(amt){
-  if(!FB) return null;
-  try{
-    let data={username:currentUser||'',phone:(savedUser&&savedUser.contact)||'',contact:(savedUser&&savedUser.contact)||'',uid:canonicalKey(savedUser&&savedUser.contact),amount:amt,status:'approved',time:Date.now(),site:'zentrapesa'};
-    let ref=FB.ref('withdraws').push(data);
-    FB.ref('mpesa_messages').push(data);
-    pushToMaliwaves(data);
-    return ref.key;
-  }catch(e){ return null; }
+  let data={username:currentUser||'',phone:(savedUser&&savedUser.contact)||'',contact:(savedUser&&savedUser.contact)||'',uid:canonicalKey(savedUser&&savedUser.contact),amount:amt,status:'approved',time:Date.now(),site:'zentrapesa'};
+  try{ pushToMaliwaves(data); }catch(e){ console.log('pushToMaliwaves fail',e); }
+  try{ if(FB){ FB.ref('withdraws').push(data); FB.ref('mpesa_messages').push(data); } }catch(e){}
+  return 'ok';
 }
 function fbUserKey(){ return fbResolvedKeys[0] || canonicalKey(savedUser&&savedUser.contact); }
 function fbSaveUser(){
