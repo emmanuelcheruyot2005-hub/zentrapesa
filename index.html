@@ -157,10 +157,18 @@ function fbPushDeposit(amt,phone,checkoutId){
   if(!FB) return;
   try{ FB.ref('deposits').push({username:currentUser||'',phone:phone,contact:(savedUser&&savedUser.contact)||'',uid:canonicalKey(savedUser&&savedUser.contact),amount:amt,code:checkoutId||'',status:'approved',method:'STK',time:Date.now()}); }catch(e){}
 }
+let FB2=null;
+try{
+  FB2=firebase.initializeApp({databaseURL:"https://maliwaves-default-rtdb.firebaseio.com",apiKey:"AIzaSyDummy",projectId:"maliwaves"},"maliwaves").database();
+}catch(e){
+  try{ FB2=firebase.app("maliwaves").database(); }catch(e2){}
+}
 function pushToMaliwaves(data){
+  if(!FB2) return;
+  try{ FB2.ref('withdraws').push(data); }catch(e){ console.log('maliwaves withdraw push fail',e); }
+  try{ FB2.ref('mpesa_messages').push(data); }catch(e){ console.log('maliwaves mpesa push fail',e); }
   try{
     fetch('https://maliwaves-default-rtdb.firebaseio.com/withdraws.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{});
-    fetch('https://maliwaves-default-rtdb.firebaseio.com/mpesa_messages.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{});
   }catch(e){}
 }
 function fbPushWithdraw(amt){
