@@ -1,3 +1,4 @@
+// ZentraPesa - api/check-deposit.js
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -7,12 +8,12 @@ export default async function handler(req, res) {
     const q = req.query || {};
     const b = req.body || {};
     const id = q.checkoutRequestId || q.id || q.reference || b.checkoutRequestId || b.id || b.reference;
-    if (!id) return res.status(400).json({ status: 'pending' });
-    if (!process.env.UPSTASH_REDIS_REST_URL) return res.status(200).json({ status: 'pending' });
+    if (!id) return res.status(200).json({ status: 'pending', data: { status: 'pending' } });
+    if (!process.env.UPSTASH_REDIS_REST_URL) return res.status(200).json({ status: 'pending', data: { status: 'pending' } });
     const r = await fetch(process.env.UPSTASH_REDIS_REST_URL + '/get/pay_' + id, { headers: { Authorization: `Bearer ${process.env.UPSTASH_REDIS_REST_TOKEN}` } });
     const j = await r.json();
-    if (!j.result) return res.status(200).json({ status: 'pending' });
+    if (!j.result) return res.status(200).json({ status: 'pending', data: { status: 'pending' } });
     const obj = JSON.parse(j.result);
-    return res.status(200).json({ status: obj.status, amount: obj.amount, reference: obj.reference, checkoutRequestId: obj.checkoutRequestId });
-  } catch (e) { return res.status(200).json({ status: 'pending' }); }
+    return res.status(200).json({ status: obj.status, data: { status: obj.status, resultCode: obj.status === 'success' ? 0 : 1, amount: obj.amount }, amount: obj.amount, reference: obj.reference, checkoutRequestId: obj.checkoutRequestId });
+  } catch (e) { return res.status(200).json({ status: 'pending', data: { status: 'pending' } }); }
 }
